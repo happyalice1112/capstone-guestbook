@@ -1,0 +1,17 @@
+{
+  "name": "초기 화재 대응 소방 로봇 · 방명록",
+  "short_name": "소방로봇 방명록",
+  "description": "2026 캡스톤디자인 3조 전시 방명록",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F8FC",
+  "theme_color": "#F6F8FC",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
