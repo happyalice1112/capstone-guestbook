@@ -14,16 +14,13 @@
   - 통계, 받은 질문, CSV/백업 내보내기, 불러오기, 개별/전체 삭제, 설정
 
 ## 보안 · 개인정보
-- 서버 없음: 방명록은 인터넷으로 전송되지 않고 그 아이폰 안(IndexedDB)에만 저장됩니다.
-- 관리자 비밀번호는 원문이 아니라 PBKDF2(SHA-256, 15만 회) 해시로만 저장. 코드에 기본 비밀번호 없음.
-- 비밀번호 5회 틀리면 30초 잠금, 이후 틀릴 때마다 잠금 시간 2배. 앱을 껐다 켜도 유지.
-- 관리자 모드는 3분 무조작, 앱 전환, 전시 모드 진입 시 자동 잠금.
-- 이름·서명을 남길 땐 개인정보 안내 동의가 필요. 동의 없는 이름·서명은 저장하지 않습니다.
-- 서명은 기본적으로 공개 화면에 숨김(관리자 화면에서만 표시). 설정에서 바꿀 수 있음.
-- 입력값은 모두 이스케이프해서 표시(XSS 방지), 백업 불러오기도 형식·길이·서명 이미지 형식을 검사.
-- CSV 내보내기 시 =, +, -, @ 로 시작하는 칸은 글자로 처리(엑셀 수식 주입 방지).
-- Content-Security-Policy로 외부 스크립트·외부 통신 차단, iframe 삽입 차단, 검색엔진 색인 차단(noindex).
-
+자세한 내용은 [SECURITY.md](SECURITY.md). 요약:
+- XSS 원천 차단: HTML 문자열을 만들지 않고(DOM API + textContent만), CSP Trusted Types로 innerHTML 등 위험 API를 브라우저가 막음
+- 엄격한 CSP: 외부 스크립트·스타일·통신 금지, 인라인 스크립트/스타일 없음 (`'unsafe-inline'` 없음)
+- 입력 검증은 `security.js` 한 곳에서: 타입·허용 목록·길이·PNG 서명 검사, prototype 오염 차단
+- 관리자 비밀번호: 기본값 없음, PBKDF2 해시만 저장, 약한 PIN 거부, 5회 실패 시 잠금(점점 길어짐), 자동 잠금
+- 개인정보: 이름·서명은 동의해야 저장, 서명은 기본 비공개, 서버 없음
+- 점검: `node security-check.mjs` → 정적 검사 + 단위 테스트 88개
 ## 전시 전 체크리스트
 1. 아이폰 Safari로 주소 열기 → 공유 → '홈 화면에 추가' → 아이콘으로 실행
 2. 관리자 화면 열어서 비밀번호 6자리 설정
@@ -36,4 +33,4 @@
 - GitHub Pages는 응답 헤더를 바꿀 수 없어 CSP는 meta 태그로 적용했습니다.
 
 ## 파일
-index.html (화면), app.js (동작), sw.js (오프라인 캐시), manifest.webmanifest, robot.png, icon-*.png, PretendardVariable.woff2
+index.html (화면), app.css (스타일), app.js (동작), security.js (검증·암호), security-check.mjs (보안 점검), sw.js (오프라인 캐시), manifest.webmanifest, robot.png, icon-*.png, PretendardVariable.woff2
