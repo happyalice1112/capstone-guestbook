@@ -1,6 +1,6 @@
 // 오프라인 캐시: 한 번 열어 두면 인터넷 없이도 동작합니다.
-const CACHE = 'cgb-v1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './robot.png',
+const CACHE = 'cgb-v2';
+const ASSETS = ['./', './index.html', './app.js', './manifest.webmanifest', './robot.png',
   './icon-180.png', './icon-192.png', './icon-512.png', './PretendardVariable.woff2'];
 
 self.addEventListener('install', e => {
